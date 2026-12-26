@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: shopkhata-api
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/summary?date=2026-12-26
+    envVars:
+      - key: MONGO_URI
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: FRONTEND_URL
+        sync: false

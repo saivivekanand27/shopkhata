@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #21170f;
+  background: #f6f1ec;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+html { background: #f6f1ec; }
+body { margin: 0; min-width: 320px; min-height: 100vh; overflow-x: hidden; }
+button, input, select { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid rgba(197, 129, 89, .45); outline-offset: 2px; }
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-sand/50 bg-white p-4 shadow-sm;
+  }
+  .input {
+    @apply w-full rounded-xl border border-sand/70 bg-white px-4 py-3 text-ink;
+  }
+  .button-primary {
+    @apply min-h-12 rounded-xl bg-terracotta px-5 py-3 font-semibold text-white transition-colors hover:bg-[#A96743] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .button-secondary {
+    @apply min-h-12 rounded-xl border border-sand/70 bg-white px-4 py-3 font-semibold text-ink transition-colors hover:bg-ivory disabled:opacity-60;
+  }
+}
+
+.welcome-stage {
+  min-height: 100svh;
+  background: #f6f1ec;
+  padding: max(1.25rem, env(safe-area-inset-top)) clamp(1.25rem, 4vw, 4.5rem) 2rem;
+  overflow: hidden;
+}
+.welcome-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+.welcome-content {
+  max-width: 1440px;
+  min-height: calc(100svh - 90px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr);
+  align-items: center;
+  gap: clamp(1rem, 4vw, 5rem);
+  padding: 2.5rem 0;
+}
+.welcome-copy { position: relative; z-index: 2; }
+.wordmark {
+  position: relative;
+  height: clamp(74px, 10vw, 155px);
+  width: 100%;
+  overflow: hidden;
+  font-family: "Inter Tight", Inter, system-ui, sans-serif;
+  font-size: clamp(4.2rem, 10.8vw, 10.5rem);
+  font-weight: 800;
+  line-height: .86;
+  letter-spacing: -.085em;
+  color: #21170f;
+}
+.wordmark-strip {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  overflow: hidden;
+}
+.wordmark-strip > span {
+  position: absolute;
+  top: 0;
+  width: 1800%;
+  white-space: nowrap;
+}
+.welcome-headline {
+  margin: clamp(1.5rem, 3vw, 3rem) 0 1rem;
+  font-size: clamp(2.2rem, 4.2vw, 4.5rem);
+  line-height: 1.02;
+  font-weight: 700;
+  letter-spacing: -.035em;
+}
+.welcome-description {
+  max-width: 34rem;
+  color: #715849;
+  font-size: clamp(1rem, 1.35vw, 1.25rem);
+  line-height: 1.65;
+}
+.welcome-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  margin-top: 1.75rem;
+  padding: 1rem 1.35rem;
+  border-radius: 14px;
+  background: #c58159;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform .2s ease, background-color .2s ease;
+}
+.welcome-cta:hover { background: #a96743; transform: translateY(-2px); }
+.welcome-art {
+  width: 100%;
+  max-height: 70svh;
+  animation: rise-in .7s .8s both ease-out;
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 760px) {
+  .welcome-stage { overflow-y: auto; }
+  .welcome-content {
+    display: flex;
+    flex-direction: column;
+    min-height: auto;
+    gap: 1.25rem;
+    padding: 1.5rem 0 2.5rem;
+  }
+  .welcome-art {
+    order: -1;
+    max-width: 470px;
+    max-height: 42svh;
+  }
+  .welcome-copy { width: 100%; }
+  .wordmark {
+    height: clamp(58px, 17vw, 90px);
+    font-size: clamp(3.3rem, 17vw, 5.3rem);
+  }
+  .welcome-headline { margin-top: 1.25rem; font-size: clamp(2rem, 9vw, 3.1rem); }
+  .welcome-description { font-size: 1rem; }
+  .welcome-cta { width: 100%; justify-content: center; }
+}
+
+@media (max-height: 540px) and (orientation: landscape) {
+  .welcome-content { display: grid; grid-template-columns: 1fr 1fr; padding: 1rem 0; }
+  .welcome-art { max-height: 70svh; }
+  .welcome-headline { font-size: 2rem; margin-top: 1rem; }
+  .welcome-description { font-size: .95rem; }
+  .welcome-cta { margin-top: 1rem; padding: .75rem 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
